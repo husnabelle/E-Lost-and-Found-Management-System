@@ -1,0 +1,6 @@
+{
+  "name": "CampusFind — Kolej Universiti Harapan",
+  "description": "Smart Campus Lost & Found platform for Kolej Universiti Harapan (KUH) featuring PDPA 2010 privacy protection, Pondok Pengawal custody tracking, AI photo auto-fill, and claims verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

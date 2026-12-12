@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard — CampusFind | Kolej Universiti Harapan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c7c4d8",
+            "status-approved": "#16A34A",
+            "secondary-container": "#86f2e4",
+            "on-error": "#ffffff",
+            "background": "#f8f9ff",
+            "inverse-primary": "#c3c0ff",
+            "primary-fixed": "#e2dfff",
+            "status-returned": "#16A34A",
+            "surface-tint": "#4d44e3",
+            "surface": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "status-pending": "#D97706",
+            "secondary": "#006a61",
+            "outline": "#777587",
+            "surface-container-highest": "#d5e3fc",
+            "tertiary-container": "#a44100",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#464555",
+            "status-expired": "#DC2626",
+            "on-tertiary-container": "#ffd2be",
+            "on-tertiary": "#ffffff",
+            "status-open": "#2563EB",
+            "on-background": "#0d1c2e",
+            "status-closed": "#64748B",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb695",
+            "inverse-on-surface": "#eaf1ff",
+            "secondary-fixed": "#89f5e7",
+            "on-primary-fixed": "#0f0069",
+            "surface-dim": "#ccdbf3",
+            "on-secondary-fixed": "#00201d",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#005049",
+            "on-primary-fixed-variant": "#3323cc",
+            "tertiary": "#7e3000",
+            "primary-fixed-dim": "#c3c0ff",
+            "status-in-custody": "#D97706",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#eff4ff",
+            "on-surface": "#0d1c2e",
+            "inverse-surface": "#233144",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-fixed": "#351000",
+            "surface-container": "#e6eeff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "primary-container": "#4f46e5",
+            "status-rejected": "#DC2626",
+            "primary": "#3525cd",
+            "on-secondary-container": "#006f66",
+            "error": "#ba1a1a",
+            "surface-bright": "#f8f9ff",
+            "surface-container-high": "#dce9ff",
+            "surface-variant": "#d5e3fc",
+            "tertiary-fixed": "#ffdbcc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "margin-desktop": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen antialiased relative overflow-x-hidden">
+<!-- Ambient CampusFind Glass Background Gradients -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-primary-fixed/40 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-secondary-fixed/35 blur-3xl"></div>
+<div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-surface-container-high/50 blur-3xl"></div>
+</div>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3">
+<div class="flex items-center gap-8">
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight flex items-center gap-2" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+</span>
+          CampusFind
+        </a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">Feed</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">Report +</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">My Reports</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<!-- EN | BM Language Toggle -->
+<div class="flex items-center bg-surface-container-low/80 backdrop-blur-md p-1 rounded-full border border-outline-variant/40">
+<button class="px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-all duration-200" id="lang-en" type="button">EN</button>
+<button class="px-3 py-1 rounded-full text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all duration-200" id="lang-bm" type="button">BM</button>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-expired"></span>
+</button>
+<img alt="User profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant/50 shadow-sm" data-alt="Portrait of a friendly Malaysian university staff member in smart casual attire, smiling warmly inside a bright, modern campus office with soft natural daylight, glassmorphic light-mode aesthetic, clean indigo and teal color accents, crisp editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv6QCrnjNv2piyCvnIvyZmWstTJQfFH4SLhIUtnB2bgpuvrlEUwH4oGMkwhOan92td-509x1l4w3-hMI9AhnFYApQxzUN81-oHFJNLpZK1oxM1SnSY5JWaGgu2qWVuHgLb-NU1La9TJewA0FlMs4e4seq6AYohzqEU2sbAzPayydQt1-Lf9ybpwwayZHe3bcWpy7ibZ-kaa_8YNooA56kjqUTN_yKcAOzfvxI1530"/>
+</div>
+</div>
+</header>
+<!-- Main Workspace Shell -->
+<div class="max-w-7xl mx-auto flex min-h-[calc(100vh-64px)]">
+<!-- Left SideNavBar -->
+<aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm p-4">
+<div class="space-y-6">
+<!-- Staff Portal Header -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/75 border border-outline-variant/30 shadow-sm">
+<img alt="Security Officer avatar" class="w-10 h-10 rounded-full object-cover border border-primary/20" data-alt="Professional portrait of a Malaysian campus security officer in a neat navy-blue uniform, standing in a well-lit modern university security lobby, calm and trustworthy expression, soft daylight, clean glassmorphic light-mode palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkxq8DAed4AIXqIGLvOvzE-3CF6yeShzeDYAiCfNXeknuMopbTHuu1qDcwc22CmFE_GGGjKnIhSKBp8baZdR_UTu3danQBwQlKZz5hfz-poYjmi38aVWCJmeYuWqcbwMIKBLnl35GjWaBcjXW4Ls5_XYw3gSaqugDrQgS0vr2ItxKQ6dZW_ycpWS-Nzv-3xL_duUOBAINUke_sa2EMKbI0db0IVoTwyltqaXKJVqM"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface leading-tight">KUH Security</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Staff Portal</p>
+</div>
+</div>
+<!-- SideNav Links -->
+<nav aria-label="Staff Portal Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Claims Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Custody List</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Walk-In Registration</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-primary dark:text-inverse-primary border-l-4 border-primary dark:border-inverse-primary pl-3 font-label-lg text-label-lg bg-primary-fixed/40 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span>Admin Dashboard</span>
+</a>
+</nav>
+</div>
+<!-- Pondok Pengawal Quick Status -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/80 border border-outline-variant/30 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pondok Pengawal</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-status-approved">
+<span class="w-1.5 h-1.5 rounded-full bg-status-approved"></span>
+            Online
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Duty Officer: Encik Razak</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 space-y-6">
+<!-- Page Header -->
+<section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Admin Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">System performance, recovery metrics, and catalogue overview • Kolej Universiti Harapan</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Date Range Pill -->
+<div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest/75 backdrop-blur-md border border-outline-variant/40 text-on-surface font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+<span>Last 30 Days (MYT)</span>
+</div>
+<!-- Run Expiry Check Secondary/Outline Button -->
+<button class="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl bg-surface-container-lowest/80 backdrop-blur-md border border-primary/40 text-primary font-label-lg text-label-lg hover:bg-primary-fixed/40 transition-all duration-200 active:scale-95 shadow-sm" id="run-expiry-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">update</span>
+<span>Run Expiry Check</span>
+</button>
+</div>
+</section>
+<!-- Expiry Check Feedback Banner (Hidden by default) -->
+<div class="hidden items-center justify-between gap-4 p-4 rounded-xl bg-secondary-container/40 border border-secondary/30 text-on-secondary-fixed backdrop-blur-md" id="expiry-toast">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<div>
+<p class="font-label-lg text-label-lg">Expiry Check Completed</p>
+<p class="font-body-sm text-body-sm text-on-secondary-fixed-variant">Found items &gt;90 days marked as Expired (2 updated). Lost reports &gt;60 days marked as Closed (1 updated).</p>
+</div>
+</div>
+<button class="text-on-secondary-fixed-variant hover:text-on-secondary-fixed font-label-md text-label-md" id="close-toast" type="button">Dismiss</button>
+</div>
+<!-- KPI Summary Cards (4-column grid, frosted glass) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Total Items -->
+<div class="p-5 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Items</span>
+<span class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">142</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-approved/10 border border-status-approved/25 text-status-approved font-label-sm text-label-sm">+12% vs last month</span>
+</div>
+</div>
+<!-- Return Rate -->
+<div class="p-5 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Return Rate</span>
+<span class="w-9 h-9 rounded-lg bg-status-approved/10 text-status-approved flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">48.5%</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-approved/10 border border-status-approved/25 text-status-approved font-label-sm text-label-sm">Target: ≥ 40%</span>
+</div>
+</div>
+<!-- Median Days to Return -->
+<div class="p-5 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Median Days to Return</span>
+<span class="w-9 h-9 rounded-lg bg-secondary-container/60 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">2.4 days</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary/10 border border-secondary/25 text-secondary font-label-sm text-label-sm">Target: ≤ 3 days</span>
+</div>
+</div>
+<!-- Pending Claims -->
+<div class="p-5 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Pending Claims</span>
+<span class="w-9 h-9 rounded-lg bg-status-pending/10 text-status-pending flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">5</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-pending/10 border border-status-pending/25 text-status-pending font-label-sm text-label-sm">Pondok Pengawal</span>
+</div>
+</div>
+</section>
+<!-- Charts & Breakdowns (2-column grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Left Card: Items by Status -->
+<div class="p-6 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Items by Status</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Distribution across 142 total logged items</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-full">100% Tracked</span>
+</div>
+<!-- Visual Stacked Bar -->
+<div class="w-full h-4 rounded-full overflow-hidden flex bg-surface-container-low">
+<div class="bg-status-open h-full" style="width: 26.8%" title="Open: 38"></div>
+<div class="bg-status-in-custody h-full" style="width: 31.7%" title="In Custody: 45"></div>
+<div class="bg-status-returned h-full" style="width: 34.5%" title="Returned: 49"></div>
+<div class="bg-status-closed h-full" style="width: 4.2%" title="Closed: 6"></div>
+<div class="bg-status-expired h-full" style="width: 2.8%" title="Expired: 4"></div>
+</div>
+<!-- Status Breakdown List -->
+<div class="space-y-3 pt-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-status-open"></span>
+<span class="font-body-md text-body-md text-on-surface">Open</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg text-on-surface">38</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant w-10 text-right">26.8%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-status-in-custody"></span>
+<span class="font-body-md text-body-md text-on-surface">In Custody</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg text-on-surface">45</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant w-10 text-right">31.7%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-status-returned"></span>
+<span class="font-body-md text-body-md text-on-surface">Returned</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg text-on-surface">49</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant w-10 text-right">34.5%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-status-closed"></span>
+<span class="font-body-md text-body-md text-on-surface">Closed</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg text-on-surface">6</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant w-10 text-right">4.2%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-status-expired"></span>
+<span class="font-body-md text-body-md text-on-surface">Expired</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg text-on-surface">4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant w-10 text-right">2.8%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Card: Items by Category -->
+<div class="p-6 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Items by Category</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Top 5 reported item categories on campus</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">142 Total</span>
+</div>
+<div class="space-y-4">
+<!-- Electronics -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Electronics</span>
+<span class="font-label-lg text-label-lg text-on-surface">42</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 84%"></div>
+</div>
+</div>
+<!-- ID Cards & Matric -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">ID Cards &amp; Matric</span>
+<span class="font-label-lg text-label-lg text-on-surface">31</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-secondary" style="width: 62%"></div>
+</div>
+</div>
+<!-- Bottles & Tumblers -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Bottles &amp; Tumblers</span>
+<span class="font-label-lg text-label-lg text-on-surface">28</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-status-open" style="width: 56%"></div>
+</div>
+</div>
+<!-- Keys & Lanyards -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Keys &amp; Lanyards</span>
+<span class="font-label-lg text-label-lg text-on-surface">22</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-status-pending" style="width: 44%"></div>
+</div>
+</div>
+<!-- Bags & Wallets -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Bags &amp; Wallets</span>
+<span class="font-label-lg text-label-lg text-on-surface">19</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-tertiary" style="width: 38%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Recent Audit & System Activity -->
+<section class="p-6 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Recent Audit &amp; System Activity</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Immutable security and administrative action log</p>
+</div>
+<a class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:underline" href="#">
+<span>View Full Audit Log -&gt;</span>
+</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/40 text-on-surface-variant font-label-md text-label-md">
+<th class="py-3 pr-4">Action</th>
+<th class="py-3 px-4">Actor</th>
+<th class="py-3 px-4">Target / Details</th>
+<th class="py-3 pl-4 text-right">Timestamp (MYT)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/25 font-body-md text-body-md">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-approved/10 border border-status-approved/25 text-status-approved font-label-sm text-label-sm">claim.approve</span>
+</td>
+<td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface">Encik Razak</td>
+<td class="py-3.5 px-4 text-on-surface-variant">Claim #CLM-2041 • MacBook Air M2 (Library Level 2)</td>
+<td class="py-3.5 pl-4 text-right text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">24/05/2025, 02:15 PM MYT</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-in-custody/10 border border-status-in-custody/25 text-status-in-custody font-label-sm text-label-sm">item.custody_confirm</span>
+</td>
+<td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface">Puan Salma</td>
+<td class="py-3.5 px-4 text-on-surface-variant">Item #CF-8892 • KUH Matric Card (Block C Cafeteria)</td>
+<td class="py-3.5 pl-4 text-right text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">24/05/2025, 11:40 AM MYT</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">user.role_change</span>
+</td>
+<td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface">Admin System</td>
+<td class="py-3.5 px-4 text-on-surface-variant">Promoted Aiman Hakim to Security Staff (Pondok Pengawal)</td>
+<td class="py-3.5 pl-4 text-right text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">23/05/2025, 05:05 PM MYT</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-closed/10 border border-status-closed/25 text-status-closed font-label-sm text-label-sm">item.expiry_check</span>
+</td>
+<td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface">Encik Razak</td>
+<td class="py-3.5 px-4 text-on-surface-variant">Scheduled check: 2 found items expired, 1 lost report closed</td>
+<td class="py-3.5 pl-4 text-right text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">23/05/2025, 09:00 AM MYT</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    // Interactive Run Expiry Check feedback
+    const runExpiryBtn = document.getElementById('run-expiry-btn');
+    const expiryToast = document.getElementById('expiry-toast');
+    const closeToast = document.getElementById('close-toast');
+
+    if (runExpiryBtn && expiryToast) {
+      runExpiryBtn.addEventListener('click', () => {
+        expiryToast.classList.remove('hidden');
+        expiryToast.classList.add('flex');
+      });
+    }
+
+    if (closeToast && expiryToast) {
+      closeToast.addEventListener('click', () => {
+        expiryToast.classList.add('hidden');
+        expiryToast.classList.remove('flex');
+      });
+    }
+
+    // EN | BM toggle visual state
+    const langEn = document.getElementById('lang-en');
+    const langBm = document.getElementById('lang-bm');
+
+    if (langEn && langBm) {
+      langEn.addEventListener('click', () => {
+        langEn.className = 'px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-all duration-200';
+        langBm.className = 'px-3 py-1 rounded-full text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all duration-200';
+      });
+      langBm.addEventListener('click', () => {
+        langBm.className = 'px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-all duration-200';
+        langEn.className = 'px-3 py-1 rounded-full text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all duration-200';
+      });
+    }
+  </script>
+</body></html>

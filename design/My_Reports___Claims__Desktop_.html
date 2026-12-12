@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Activity — CampusFind | Kolej Universiti Harapan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#dad7ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f8f9ff",
+            "on-error": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "primary": "#3525cd",
+            "on-primary-fixed": "#0f0069",
+            "status-expired": "#DC2626",
+            "primary-container": "#4f46e5",
+            "tertiary": "#7e3000",
+            "outline": "#777587",
+            "secondary-fixed": "#89f5e7",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#c3c0ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "secondary": "#006a61",
+            "status-approved": "#16A34A",
+            "status-open": "#2563EB",
+            "surface-container-high": "#dce9ff",
+            "on-secondary-fixed": "#00201d",
+            "surface-tint": "#4d44e3",
+            "on-tertiary-container": "#ffd2be",
+            "surface-container": "#e6eeff",
+            "status-returned": "#16A34A",
+            "surface-bright": "#f8f9ff",
+            "tertiary-container": "#a44100",
+            "surface": "#f8f9ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-background": "#0d1c2e",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-variant": "#d5e3fc",
+            "inverse-surface": "#233144",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-surface": "#0d1c2e",
+            "on-surface-variant": "#464555",
+            "secondary-container": "#86f2e4",
+            "tertiary-fixed": "#ffdbcc",
+            "primary-fixed": "#e2dfff",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "status-closed": "#64748B",
+            "status-pending": "#D97706",
+            "surface-dim": "#ccdbf3",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-secondary-container": "#006f66",
+            "status-in-custody": "#D97706",
+            "on-tertiary-fixed": "#351000",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005049",
+            "surface-container-highest": "#d5e3fc",
+            "status-rejected": "#DC2626",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen relative overflow-x-hidden antialiased">
+<!-- Ambient Glassmorphism Background Glows -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+<div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-primary-fixed/50 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-secondary-fixed/40 blur-3xl"></div>
+<div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-surface-container/60 blur-3xl"></div>
+</div>
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[20px]">explore</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-extrabold tracking-tight text-primary dark:text-inverse-primary">CampusFind</span>
+</a>
+<!-- Center Navigation Links (Desktop) -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">Feed</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">Report +</a>
+<a aria-current="page" class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-lg text-label-lg transition-all duration-200 active:scale-95" href="#">My Reports</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">Profile</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<!-- EN | BM Segmented Control -->
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-low/90 border border-outline-variant/40 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-all duration-200 active:scale-95" id="lang-toggle" type="button">
+<span class="text-primary font-bold">EN</span>
+<span class="text-outline-variant">|</span>
+<span>BM</span>
+</button>
+<!-- Notifications Icon -->
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-status-expired"></span>
+</button>
+<!-- User Profile Avatar -->
+<button class="w-9 h-9 rounded-full overflow-hidden border-2 border-primary-fixed shadow-sm transition-all duration-200 active:scale-95" type="button">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A friendly portrait of a Malaysian university student at Kolej Universiti Harapan wearing smart casual campus attire, soft natural daylight, clean light-mode studio aesthetic with subtle indigo and white tones, sharp focus, modern corporate student profile photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSvch71OvHSeXSVe1T7GgawscKuGrDucIsibyJy1_wPTmnJJzVulkjEVOYsFTz0SdKQAyxqCSotN2NdtzRwsEg_i_7LvkSsro95fZEkKZnui7qaiAcdBGf4iR9tpxyC4cp2YX-bNfOdElh8-MnHUONjo6eYHsg7Vu4MNOeoD4wuHuNRu5mzQMKrDbYK2twJuI_sL4BhLftenHT7h7XXez24epT7--gtNSegXkO2yA"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="max-w-7xl mx-auto px-6 py-8 space-y-6">
+<!-- Page Header: 'My Activity' + '3 Active' Badge + Segmented Tabs -->
+<section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">My Activity</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+          3 Active
+        </span>
+</div>
+<!-- Segmented Tabs -->
+<div aria-label="Activity Filter" class="inline-flex p-1 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm self-start md:self-auto" role="tablist">
+<button aria-selected="true" class="tab-btn px-4 py-2 rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm transition-all duration-200" data-tab="reports" role="tab" type="button">
+          My Reports (2)
+        </button>
+<button aria-selected="false" class="tab-btn px-4 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-all duration-200" data-tab="claims" role="tab" type="button">
+          My Claims (2)
+        </button>
+</div>
+</section>
+<!-- Top Full-Width Frosted-Glass 'Smart Match Suggestions' Card -->
+<section aria-label="Smart Match Suggestions" class="rounded-xl bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm p-5 md:p-6 transition-all duration-200">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start sm:items-center gap-4">
+<!-- Item Thumbnail -->
+<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-surface-container-low border border-outline-variant/30">
+<img alt="Sony WF-1000XM5 Case" class="w-full h-full object-cover" data-alt="A sleek black Sony WF-1000XM5 wireless earbuds charging case resting on a clean light wooden library desk, soft natural daylight, modern minimalist university campus aesthetic, crisp product photography with subtle indigo and teal ambient reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8hUwVzY-RIJ666RNcgqcPpF6t3WC45AB9q1p84f7Zv8WNS_IfnkDb146LsL8w3sseZrKNxZwfSeVclAa9bdmG-6JW9v0AghV305H_3E0lLcsPZ6mHv3_AmUijhsi6NtVq7mhZWyh-43k43yj_upPKuCx_GiyatV3MtlrWNKznTaaOk0BUIzMGpzKxV4AnWNMlF2Q7yEP8gc2GM_vnh6X1Y4G5AdocAaS97k1o-sA"/>
+</div>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="inline-flex items-center gap-1 text-label-md font-label-md text-primary">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+                Smart Match Suggestions
+              </span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+                92% Match
+              </span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface">
+              Sony WF-1000XM5 Case — Found at Perpustakaan Tun Razak, matches your lost report #LF-2041
+            </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Reported found today at 14:20 MYT • Verified by KUH Library Counter
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-sm transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" type="button">
+<span>View Match →</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 2-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Active Claims (2 Items) -->
+<section aria-label="Active Claims" class="lg:col-span-7 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Active Claims (2 Items)</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Updated 20/05/2025 MYT</span>
+</div>
+<!-- Claim Card 1: KUH Student Matric Card (Approved) -->
+<article class="rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container-low border border-outline-variant/30">
+<img alt="KUH Student Matric Card" class="w-full h-full object-cover" data-alt="A clean university student identification matric card with lanyard on a bright white frosted-glass surface, soft natural daylight, modern corporate academic aesthetic with subtle indigo accents, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUnalVhvMtlOe6LASRF6Dizh-7r-u2nyoFkLmwxLMXsZdjvGspqq4thhrCAe0ygRXSZp-RQTiw3fmhcBSuXH6ylVsDsTymNbMYwQ-6_K0_TK6oP0HafcwWdzEdbTE7VjZxzRcva3G7O4yummX3iZI_nZ0NxldJZoVEewzkMUPMd3z9XnB1Jui-I5NxpAKviXcnUDfYEMdOZs7GVr6ShbrGFnc2XpmvhtZbzd-RciE"/>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">KUH Student Matric Card</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-approved/10 border border-status-approved/25 text-status-approved font-label-sm text-label-sm">
+                    Approved
+                  </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                  Pondok Pengawal (Main Gate) • Claim #CL-1084
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Submitted 18/05/2025 MYT
+                </p>
+</div>
+</div>
+</div>
+<!-- Green Banner -->
+<div class="rounded-lg bg-status-approved/10 border border-status-approved/25 px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-status-approved text-[20px] shrink-0">check_circle</span>
+<p class="font-label-md text-label-md text-status-approved">
+              Ready for collection at Pondok Pengawal — bring your physical Matric Card
+            </p>
+</div>
+</article>
+<!-- Claim Card 2: Hydro Flask 32oz Silver (Pending + 3-Step Horizontal Timeline) -->
+<article class="rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm p-5 space-y-5">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container-low border border-outline-variant/30">
+<img alt="Hydro Flask 32oz Silver" class="w-full h-full object-cover" data-alt="A brushed silver stainless steel insulated 32oz water bottle standing on a clean light-toned campus table, soft natural daylight, modern minimalist aesthetic with subtle cool blue reflections, crisp product photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8AlreRDTqx7rg30JCMkS325Z89GbgknBjASjgm-o6bx28M730AJTZ15nj3eSUmwE7rD27I1taGQiuJ9KUOUZ-6e-qNY2894Hzk-oVC6vk2bMhPfNOLwJGTAp-gyV9egl8vi5OwdoGXM8M2Qv8UgRSm6fLcJhQ0mx-NEkkeYrmGJx_Rf9g-AZfYeZRrssnASj0ZeWb3BMEmACLBLpcjxnlqiHdSrjTQLWIFzCF2fc"/>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">Hydro Flask 32oz Silver</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-pending/10 border border-status-pending/25 text-status-pending font-label-sm text-label-sm">
+                    Pending
+                  </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                  Dewan Kuliah Utama • Claim #CL-1092
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Submitted 19/05/2025 MYT
+                </p>
+</div>
+</div>
+</div>
+<!-- 3-Step Horizontal Timeline: Submitted ✓ -> Approved -> Collected -->
+<div class="pt-2">
+<div class="flex items-center justify-between w-full">
+<!-- Step 1: Submitted ✓ -->
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-status-approved text-on-primary flex items-center justify-center font-label-sm text-label-sm">
+                  ✓
+                </div>
+<span class="font-label-md text-label-md text-on-surface">Submitted</span>
+</div>
+<!-- Connector -->
+<div class="flex-1 h-0.5 mx-3 bg-status-pending/40 rounded-full"></div>
+<!-- Step 2: Approved (Current/Pending) -->
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-status-pending/15 border border-status-pending text-status-pending flex items-center justify-center font-label-sm text-label-sm">
+                  2
+                </div>
+<span class="font-label-md text-label-md text-status-pending">Approved</span>
+</div>
+<!-- Connector -->
+<div class="flex-1 h-0.5 mx-3 bg-outline-variant/50 rounded-full"></div>
+<!-- Step 3: Collected -->
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm">
+                  3
+                </div>
+<span class="font-label-md text-label-md text-on-surface-variant">Collected</span>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- Right Column: My Lost Reports (1 Active) -->
+<section aria-label="My Lost Reports" class="lg:col-span-5 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">My Lost Reports (1 Active)</h2>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">View Archive</a>
+</div>
+<!-- Lost Report Card: Hostel Keys + Blue Lanyard -->
+<article class="rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest/60 shadow-sm p-5 space-y-5" id="report-lf-2038">
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container-low border border-outline-variant/30">
+<img alt="Hostel Keys + Blue Lanyard" class="w-full h-full object-cover" data-alt="A set of silver metal hostel room keys attached to a woven royal blue university lanyard resting on a bright white surface, soft natural daylight, clean modern light-mode aesthetic, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdsq-Wz6T9_yNphrYL9l5ySjLPvD4gs_4RLNS0jCVLhvUgsUqG2ts1PEbHcZqnufVJOXoR-JveCZAzEnXoEfOVHKvLpcskg70UVAyXMa8n3laMicITdAXGsXga42ciBNaZ2S-hxKBsKWPY5rWkg_YD46hJICnWae-VuseNHoHOo_k5cvrXtpidU6Sps8jB4v5alafREgFiVRxEBxl0KmB_vBLbFQSoi0kOrISMomQ"/>
+</div>
+<div class="space-y-1 flex-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">Hostel Keys + Blue Lanyard</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-open/10 border border-status-open/25 text-status-open font-label-sm text-label-sm" id="status-lf-2038">
+                  Open
+                </span>
+</div>
+<p class="font-label-md text-label-md text-primary">
+                Report #LF-2038
+              </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                Kolej Kediaman B • Lost 17/05/2025 MYT
+              </p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Two silver brass keys with a small round tag and a royal blue KUH lanyard. Last seen near the Block B vending machines.
+          </p>
+<div class="pt-1 flex items-center justify-between gap-3">
+<button class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-lg text-label-lg shadow-sm transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" id="recover-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+<span>Mark as Recovered</span>
+</button>
+</div>
+</article>
+</section>
+</div>
+</main>
+<script>
+    // Segmented Tab Toggle
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Mark as Recovered Micro-interaction
+    const recoverBtn = document.getElementById('recover-btn');
+    const statusBadge = document.getElementById('status-lf-2038');
+    if (recoverBtn && statusBadge) {
+      recoverBtn.addEventListener('click', () => {
+        statusBadge.textContent = 'Returned';
+        statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-returned/10 border border-status-returned/25 text-status-returned font-label-sm text-label-sm';
+        recoverBtn.disabled = true;
+        recoverBtn.classList.add('opacity-70', 'cursor-not-allowed');
+        recoverBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Marked as Recovered</span>';
+      });
+    }
+  </script>
+</body></html>

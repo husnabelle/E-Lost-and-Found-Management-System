@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report an Item — CampusFind KUH</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#dad7ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f8f9ff",
+            "on-error": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "primary": "#3525cd",
+            "on-primary-fixed": "#0f0069",
+            "status-expired": "#DC2626",
+            "primary-container": "#4f46e5",
+            "tertiary": "#7e3000",
+            "outline": "#777587",
+            "secondary-fixed": "#89f5e7",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#c3c0ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "secondary": "#006a61",
+            "status-approved": "#16A34A",
+            "status-open": "#2563EB",
+            "surface-container-high": "#dce9ff",
+            "on-secondary-fixed": "#00201d",
+            "surface-tint": "#4d44e3",
+            "on-tertiary-container": "#ffd2be",
+            "surface-container": "#e6eeff",
+            "status-returned": "#16A34A",
+            "surface-bright": "#f8f9ff",
+            "tertiary-container": "#a44100",
+            "surface": "#f8f9ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-background": "#0d1c2e",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-variant": "#d5e3fc",
+            "inverse-surface": "#233144",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-surface": "#0d1c2e",
+            "on-surface-variant": "#464555",
+            "secondary-container": "#86f2e4",
+            "tertiary-fixed": "#ffdbcc",
+            "primary-fixed": "#e2dfff",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "status-closed": "#64748B",
+            "status-pending": "#D97706",
+            "surface-dim": "#ccdbf3",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-secondary-container": "#006f66",
+            "status-in-custody": "#D97706",
+            "on-tertiary-fixed": "#351000",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005049",
+            "surface-container-highest": "#d5e3fc",
+            "status-rejected": "#DC2626",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 32px rgba(79, 70, 229, 0.06);
+    }
+    .glass-elevated {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 32px rgba(79, 70, 229, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen relative overflow-x-hidden">
+<!-- Ambient Background Orbs -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-primary-fixed/50 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-secondary-container/40 blur-3xl"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-surface-container-high/60 blur-3xl"></div>
+</div>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-container to-secondary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-extrabold tracking-tight text-primary dark:text-inverse-primary">CampusFind</span>
+</a>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">Feed</a>
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-lg text-label-lg transition-all duration-200 active:scale-95" href="#">Report +</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">My Reports</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2 py-1 rounded-lg transition-all duration-200 active:scale-95" href="#">Profile</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<!-- EN | BM Toggle -->
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/40 text-label-md font-label-md text-on-surface hover:bg-surface-container transition-all duration-200 active:scale-95" type="button">
+          EN | BM
+        </button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<!-- Profile Avatar -->
+<button class="w-9 h-9 rounded-full overflow-hidden border-2 border-primary-fixed hover:border-primary transition-all duration-200 active:scale-95" type="button">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A friendly portrait of a Malaysian university student wearing smart casual campus attire, smiling warmly in bright natural daylight. The background is a soft-focus modern university campus walkway with clean light-mode tones, indigo and teal accents, and a crisp, trustworthy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADDhiiktMCVKZnQOGSMZQhV_wQOZSsfj8K3NBI0CQ2QcB6Em8aXkE6ZAvo0uS32N2hyKejTiqdd3qAZXVW5wOMfWHxNlHLrqwOYGNt-LNyML74yP9n-3UHCCey2PoWR9oF_ETn5KUkaERtqGFbt-IG_1o6YaFV-0FFSqJCwkXXgjqgmgTTAAzEUfNU5smnUbc1l4rzo5GZIXadMv7TuK05xSYe3xR7X18XPYs1fmU"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-6 py-8">
+<!-- Page Header & Segmented Toggle -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Report an Item</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Kolej Universiti Harapan (KUH) Smart Lost &amp; Found</p>
+</div>
+<!-- Segmented Toggle: Report Lost | Report Found -->
+<div aria-label="Report type" class="inline-flex p-1 rounded-full glass-card self-start md:self-auto" role="tablist">
+<button aria-selected="false" class="px-5 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200" id="tab-lost" onclick="switchReportType('lost')" role="tab" type="button">
+          Report Lost
+        </button>
+<button aria-selected="true" class="px-5 py-2 rounded-full font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm transition-all duration-200" id="tab-found" onclick="switchReportType('found')" role="tab" type="button">
+          Report Found
+        </button>
+</div>
+</div>
+<!-- Teal Custody Reminder Banner -->
+<div class="mb-8 rounded-xl bg-secondary-container/70 border border-secondary/20 px-5 py-3.5 flex items-center gap-3 shadow-sm" id="custody-banner">
+<div class="w-9 h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-secondary-container">
+        Please hand this item to Pondok Pengawal within 24 hours.
+      </p>
+</div>
+<!-- Two-Column Desktop Layout -->
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" id="report-form">
+<!-- Left Column (5 cols on lg) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Frosted-Glass Item Photo Uploader -->
+<div class="glass-card rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-title-md text-title-md text-on-surface">Item Photo</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-full">JPG/PNG max 5MB</span>
+</div>
+<label class="group relative flex flex-col items-center justify-center w-full h-64 rounded-xl border-2 border-dashed border-outline-variant hover:border-primary-container bg-surface-container-low/50 hover:bg-surface-container-low transition-all duration-200 cursor-pointer overflow-hidden" for="photo-upload" id="drop-zone">
+<div class="flex flex-col items-center justify-center text-center px-4" id="upload-placeholder">
+<div class="w-14 h-14 rounded-full bg-primary-fixed/70 text-primary flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[28px]">add_a_photo</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">Tap or drag photo here</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Clear photo helps owners identify their item faster</p>
+</div>
+<img alt="Uploaded item preview" class="hidden w-full h-full object-cover" id="photo-preview"/>
+<input accept="image/jpeg,image/png" class="hidden" id="photo-upload" onchange="handlePhotoSelect(event)" type="file"/>
+</label>
+<!-- AI Photo Auto-fill (Gemini) Button -->
+<button class="mt-4 w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-all duration-200 active:scale-[0.99]" id="ai-autofill-btn" onclick="triggerAiAutofill()" type="button">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>AI Photo Auto-fill (Gemini)</span>
+</button>
+<p class="hidden mt-2 font-body-sm text-body-sm text-secondary text-center" id="ai-status-msg"></p>
+</div>
+<!-- Sensitive Item (MyKad / Matric Card / Wallet) PDPA Privacy Toggle Card -->
+<div class="glass-card rounded-xl p-6">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/70 text-tertiary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">privacy_tip</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Sensitive Item (MyKad / Matric Card / Wallet)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+                  PDPA Privacy Protection: Enabling this disables AI auto-fill and hides public photo &amp; personal details from the campus feed.
+                </p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input class="sr-only peer" id="pdpa-toggle" onchange="togglePdpaPrivacy(this.checked)" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant/60 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-container rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Right Column (7 cols on lg) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Item Details Form Card -->
+<div class="glass-card rounded-xl p-6">
+<div class="flex items-center gap-2.5 mb-5">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<h2 class="font-title-md text-title-md text-on-surface">Item Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Title* -->
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="item-title">Title <span class="text-error">*</span></label>
+<input class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="item-title" placeholder="e.g. Black Sony WH-1000XM4 Headphones" required="" type="text"/>
+</div>
+<!-- Category* -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="item-category">Category <span class="text-error">*</span></label>
+<select class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="item-category" required="">
+<option disabled="" selected="" value="">Select category</option>
+<option value="smartphone">Electronics &amp; Smartphone</option>
+<option value="id-card">ID Card / Matric / MyKad</option>
+<option value="briefcase">Bag / Backpack / Wallet</option>
+<option value="key">Keys &amp; Access Cards</option>
+<option value="shirt">Apparel &amp; Accessories</option>
+<option value="pencil">Stationery &amp; Books</option>
+<option value="cup-soda">Bottle / Tumbler</option>
+<option value="package">Other</option>
+</select>
+</div>
+<!-- Date/Time DD/MM/YYYY MYT* -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="item-datetime">Date/Time (DD/MM/YYYY MYT) <span class="text-error">*</span></label>
+<input class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="item-datetime" placeholder="15/05/2025 14:30 MYT" required="" type="text"/>
+</div>
+<!-- Location* -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="item-location">Location <span class="text-error">*</span></label>
+<select class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="item-location" required="">
+<option disabled="" selected="" value="">Select campus zone</option>
+<option value="library">Perpustakaan Tun Razak (Library)</option>
+<option value="block-a">Block A — Lecture Halls</option>
+<option value="block-b">Block B — Engineering &amp; IT</option>
+<option value="cafeteria">Kolej Cafeteria &amp; Student Hub</option>
+<option value="hostel">Kolej Kediaman (Hostel)</option>
+<option value="sports">Sports Complex</option>
+<option value="pondok">Pondok Pengawal (Main Gate)</option>
+</select>
+</div>
+<!-- Location Detail -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="item-location-detail">Location Detail</label>
+<input class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="item-location-detail" placeholder="e.g. Level 2, Quiet Study Desk 14" type="text"/>
+</div>
+<!-- Colour -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="item-colour">Colour</label>
+<input class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="item-colour" placeholder="e.g. Matte Black" type="text"/>
+</div>
+<!-- Brand -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="item-brand">Brand</label>
+<input class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="item-brand" placeholder="e.g. Sony" type="text"/>
+</div>
+<!-- Description -->
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="item-description">Description</label>
+<textarea class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all resize-none" id="item-description" placeholder="Any distinguishing marks, stickers, or condition notes..." rows="3"></textarea>
+</div>
+</div>
+</div>
+<!-- Ownership Verification Card -->
+<div class="glass-card rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary">lock</span>
+<h2 class="font-title-md text-title-md text-on-surface">Ownership Verification</h2>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed/60 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">visibility_off</span>
+              Hidden from public view
+            </span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="verify-question">Verification Question <span class="text-error">*</span></label>
+<input class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="verify-question" placeholder="e.g. What sticker is on the inside of the headphone case?" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="verify-answer">Private Answer <span class="text-error">*</span></label>
+<input class="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="verify-answer" placeholder="e.g. Blue KUH Robotics Club sticker" required="" type="text"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Only visible to KUH Security (Pondok Pengawal) to verify the rightful owner.</p>
+</div>
+</div>
+</div>
+<!-- Submit Action -->
+<div class="flex items-center justify-end gap-4">
+<button class="min-h-[44px] px-6 py-2.5 rounded-xl glass-card text-primary font-label-lg text-label-lg hover:bg-surface-container-lowest transition-all duration-200 active:scale-95" type="button">
+            Cancel
+          </button>
+<button class="min-h-[44px] px-8 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary transition-all duration-200 active:scale-95 flex items-center gap-2" id="submit-btn" type="submit">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span>Submit Found Report</span>
+</button>
+</div>
+</div>
+</form>
+</main>
+<script>
+    function switchReportType(type) {
+      const tabLost = document.getElementById('tab-lost');
+      const tabFound = document.getElementById('tab-found');
+      const custodyBanner = document.getElementById('custody-banner');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (type === 'lost') {
+        tabLost.className = 'px-5 py-2 rounded-full font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm transition-all duration-200';
+        tabLost.setAttribute('aria-selected', 'true');
+        tabFound.className = 'px-5 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        tabFound.setAttribute('aria-selected', 'false');
+        custodyBanner.classList.add('hidden');
+        submitBtn.querySelector('span:last-child').textContent = 'Submit Lost Report';
+      } else {
+        tabFound.className = 'px-5 py-2 rounded-full font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm transition-all duration-200';
+        tabFound.setAttribute('aria-selected', 'true');
+        tabLost.className = 'px-5 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        tabLost.setAttribute('aria-selected', 'false');
+        custodyBanner.classList.remove('hidden');
+        submitBtn.querySelector('span:last-child').textContent = 'Submit Found Report';
+      }
+    }
+
+    function togglePdpaPrivacy(isSensitive) {
+      const aiBtn = document.getElementById('ai-autofill-btn');
+      const aiStatus = document.getElementById('ai-status-msg');
+      if (isSensitive) {
+        aiBtn.disabled = true;
+        aiBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        aiStatus.textContent = 'AI auto-fill disabled for PDPA sensitive item protection.';
+        aiStatus.classList.remove('hidden');
+      } else {
+        aiBtn.disabled = false;
+        aiBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        aiStatus.classList.add('hidden');
+      }
+    }
+
+    function handlePhotoSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const preview = document.getElementById('photo-preview');
+        const placeholder = document.getElementById('upload-placeholder');
+        preview.src = e.target.result;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function triggerAiAutofill() {
+      const aiStatus = document.getElementById('ai-status-msg');
+      aiStatus.textContent = 'Analyzing photo with Gemini...';
+      aiStatus.classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('item-title').value = 'Matte Black Sony Wireless Headphones';
+        document.getElementById('item-category').value = 'smartphone';
+        document.getElementById('item-colour').value = 'Matte Black';
+        document.getElementById('item-brand').value = 'Sony';
+        aiStatus.textContent = 'Fields auto-filled from photo!';
+      }, 600);
+    }
+  </script>
+</body></html>

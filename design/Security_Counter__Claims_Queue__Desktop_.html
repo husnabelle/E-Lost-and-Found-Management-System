@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusFind — Pondok Pengawal • Claims Queue</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#dad7ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f8f9ff",
+            "on-error": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "primary": "#3525cd",
+            "on-primary-fixed": "#0f0069",
+            "status-expired": "#DC2626",
+            "primary-container": "#4f46e5",
+            "tertiary": "#7e3000",
+            "outline": "#777587",
+            "secondary-fixed": "#89f5e7",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#c3c0ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "secondary": "#006a61",
+            "status-approved": "#16A34A",
+            "status-open": "#2563EB",
+            "surface-container-high": "#dce9ff",
+            "on-secondary-fixed": "#00201d",
+            "surface-tint": "#4d44e3",
+            "on-tertiary-container": "#ffd2be",
+            "surface-container": "#e6eeff",
+            "status-returned": "#16A34A",
+            "surface-bright": "#f8f9ff",
+            "tertiary-container": "#a44100",
+            "surface": "#f8f9ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-background": "#0d1c2e",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-variant": "#d5e3fc",
+            "inverse-surface": "#233144",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-surface": "#0d1c2e",
+            "on-surface-variant": "#464555",
+            "secondary-container": "#86f2e4",
+            "tertiary-fixed": "#ffdbcc",
+            "primary-fixed": "#e2dfff",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "status-closed": "#64748B",
+            "status-pending": "#D97706",
+            "surface-dim": "#ccdbf3",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-secondary-container": "#006f66",
+            "status-in-custody": "#D97706",
+            "on-tertiary-fixed": "#351000",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005049",
+            "surface-container-highest": "#d5e3fc",
+            "status-rejected": "#DC2626",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 32px rgba(79, 70, 229, 0.06);
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .ambient-bg {
+      background-image:
+        radial-gradient(at 10% 10%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
+        radial-gradient(at 90% 20%, rgba(0, 106, 97, 0.07) 0px, transparent 45%),
+        radial-gradient(at 50% 90%, rgba(79, 70, 229, 0.05) 0px, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased ambient-bg min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 text-headline-sm font-headline-sm font-bold tracking-tight text-primary dark:text-inverse-primary" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm" data-icon="shield_person">
+<span class="material-symbols-outlined text-[20px]">shield_person</span>
+</span>
+<span>CampusFind</span>
+</a>
+<nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2.5 py-1.5 rounded-lg transition-all duration-200 active:scale-95" href="#">Feed</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2.5 py-1.5 rounded-lg transition-all duration-200 active:scale-95" href="#">Report +</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2.5 py-1.5 rounded-lg transition-all duration-200 active:scale-95" href="#">My Reports</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary px-2.5 py-1.5 rounded-lg transition-all duration-200 active:scale-95" href="#">Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60 text-label-md font-label-md text-primary hover:bg-surface-container transition-all duration-200 active:scale-95" id="lang-toggle" type="button">
+          EN | BM
+        </button>
+<button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-200 active:scale-95" data-icon="notifications" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-pending"></span>
+</button>
+<img alt="User profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant/70 shadow-sm" data-alt="A friendly, professional portrait of a university staff member at Kolej Universiti Harapan wearing smart casual attire in a bright, modern campus office with soft natural daylight, crisp light-mode aesthetic, and subtle indigo and teal background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsMZx4c3TOIQe_AMoctkbg4ja-d0vYyHnhR1FWkLuLbwGeQ7sUeDOYCrzYACTvUVIkednMInNt_fl1Mye0MFYTJ8fpzGl1ctSkWO3VMO4VhGRZxobNVZPZGVKHpZEknN2zto75P8AIFzFLqZDYB0ZNJwkWYI-sbIu5bkNI7Hrho59RjwvGJ3hlFILciT1VVOjK_tGtToX_3FE7AkDk1LaYJxrXqelPG7iDVJk4UA0"/>
+</div>
+</div>
+</header>
+<!-- Main Workspace Layout -->
+<div class="flex-1 flex max-w-7xl w-full mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden md:block shrink-0 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm rounded-r-xl my-4 ml-2">
+<div class="flex flex-col justify-between w-64 h-full p-4">
+<div class="space-y-6">
+<!-- Staff Portal Header -->
+<div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-low/80 border border-outline-variant/40">
+<img alt="Security Officer avatar" class="w-10 h-10 rounded-full object-cover border border-primary/20" data-alt="A trustworthy portrait of a Malaysian campus security officer in a neat navy-blue uniform at Kolej Universiti Harapan, illuminated by clean, bright daylight with a calm, reassuring expression and modern light-mode institutional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdhWD0fvfbqewCBQckcTVK3AXSJhJbjyTyuG51evch6TF3_k2HgrPPxishyQNZ4k7wHiFMi9qiW99EUSjR9iMSxXrmvOpmFIKDmXfq4Xgcbxz-MYVFJliKSDXcBxc5bOEnq3-c_6Qas1m3HNxJMzvzq9LUEz_s39chPlJb4pFQF86iliF_29e75g5Rzjw895DpfxBSGnYlJPBSOk9SgyYavauRthizQErNVLosirI"/>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">KUH Security</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Staff Portal</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Staff Portal Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-primary dark:text-inverse-primary border-l-4 border-primary dark:border-inverse-primary pl-3 font-label-lg text-label-lg bg-primary-fixed/40 transition-all duration-200 active:scale-95" data-icon="fact_check" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Claims Queue</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-95" data-icon="inventory_2" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Custody List</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-95" data-icon="person_add" href="#">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Walk-In Registration</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-95" data-icon="admin_panel_settings" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span>Admin Dashboard</span>
+</a>
+</nav>
+</div>
+<!-- Counter Status Footer -->
+<div class="p-3 rounded-xl bg-secondary-container/40 border border-secondary/20">
+<div class="flex items-center gap-2 text-on-secondary-container font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-status-approved animate-pulse"></span>
+<span>Counter A • Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Pondok Pengawal Utama, KUH</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 space-y-6">
+<!-- Page Header & Filter Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Pondok Pengawal • Claims Queue</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Verify claimant ownership details against private security records before releasing items.</p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Status Filter Tabs -->
+<div class="inline-flex items-center p-1 rounded-xl bg-surface-container-low border border-outline-variant/50" role="tablist">
+<button class="filter-tab px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all" data-filter="pending" type="button">
+              Pending (2)
+            </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all" data-filter="approved" type="button">
+              Approved (1)
+            </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all" data-filter="collected" type="button">
+              Collected (1)
+            </button>
+</div>
+<!-- MYT Timezone Badge -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/60 font-label-sm text-label-sm text-on-surface-variant shadow-sm" data-icon="schedule">
+<span class="material-symbols-outlined text-[15px] text-primary">schedule</span>
+<span>MYT</span>
+</span>
+</div>
+</div>
+<!-- Claims Review Cards List -->
+<section aria-label="Pending Claim Reviews" class="space-y-5">
+<!-- Card 1: Apple AirPods Pro (2nd Gen) -->
+<article class="glass-card rounded-xl p-5 transition-all duration-200 claim-card" data-status="pending">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-outline-variant/40">
+<div class="flex items-center gap-4">
+<img alt="Apple AirPods Pro (2nd Gen)" class="w-16 h-16 rounded-xl object-cover border border-outline-variant/50 shrink-0" data-alt="A clean, well-lit studio product photograph of white Apple AirPods Pro 2nd Gen wireless earbuds in their charging case resting on a minimalist light-mode surface with soft indigo-tinted shadows and subtle frosted-glass reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgk0TfQbppEBiLJCxd-oe3cB0FuLAOmgvFD9WANv38tTjRTTzrQgaifg1roPfz2355m5kwWiOTpyWnWkibAWpCPV-kfDv0-Afv94TrnJsMTRlBDdOooy7O-r8xBm0uOaIYo98C3bkB-kUwT1MAI1d7N2yBDG3m1_SwSzTTv6lWrZyCYeJfqquSDFardq0JxgLq7GpjWUQoNB_pFMRFyX9ALgk1dchtNwAU5pBDmas"/>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h2 class="font-title-md text-title-md text-on-surface">Apple AirPods Pro (2nd Gen)</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-status-pending/15 border border-status-pending/30 text-status-pending font-label-sm text-label-sm">Pending Review</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Claimed by <span class="font-label-md text-on-surface">Nurul H.</span> • <span>14/05/2025 MYT</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-status-approved text-on-primary font-label-lg text-label-lg hover:opacity-90 transition-all active:scale-95 shadow-sm" data-icon="check_circle" onclick="handleDecision(this, 'Approved', 'Apple AirPods Pro (2nd Gen)')" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Approve</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-status-rejected text-on-error font-label-lg text-label-lg hover:opacity-90 transition-all active:scale-95 shadow-sm" data-icon="cancel" onclick="handleDecision(this, 'Rejected', 'Apple AirPods Pro (2nd Gen)')" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span>Reject</span>
+</button>
+</div>
+</div>
+<!-- Side-by-Side Answer Comparison -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<div class="p-4 rounded-xl bg-surface-container-low/80 border border-outline-variant/50">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1.5">Claimant Answer</p>
+<p class="font-body-md text-body-md text-on-surface">
+                "Has a small blue cat sticker on the back of the case and my initials NH scratched near the hinge."
+              </p>
+</div>
+<div class="p-4 rounded-xl bg-secondary-container/40 border border-secondary/25">
+<div class="flex items-center gap-1.5 mb-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="verified_user">verified_user</span>
+<p class="font-label-sm text-label-sm text-on-secondary-container uppercase tracking-wider">Private Verification Answer</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+                "Blue cat sticker on rear; faint NH engraving by metal hinge."
+              </p>
+</div>
+</div>
+</article>
+<!-- Card 2: KUH Student ID & Blue Lanyard -->
+<article class="glass-card rounded-xl p-5 transition-all duration-200 claim-card" data-status="pending">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-outline-variant/40">
+<div class="flex items-center gap-4">
+<img alt="KUH Student ID &amp; Blue Lanyard" class="w-16 h-16 rounded-xl object-cover border border-outline-variant/50 shrink-0" data-alt="A clean, bright photograph of a university student ID card attached to a royal blue woven lanyard resting on a minimalist light-mode desk, with soft natural lighting and subtle indigo-to-teal ambient tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-qMo3hHRYyevEysCdZ0uCF1bL-YkxhTxH0f91f8uSJNwV5M6I_89cpHmBJc8BD7AzEEdZMAV4-eHG6H0EmyoRn1wWnw8yuN_1S0QyR81JY2E16jpa7RvC6LfgiZF4TOqt4KKeAfht-ufFT7iPl3Cx2dBsrRk75fNTTsoTww6ujzT9_OcZScwKXsBO3SscngFhQ63DrlMQqw1eI_9sq4NxDJHTQbcXtxYbFMPVWbU"/>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h2 class="font-title-md text-title-md text-on-surface">KUH Student ID &amp; Blue Lanyard</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-status-pending/15 border border-status-pending/30 text-status-pending font-label-sm text-label-sm">Pending Review</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Claimed by <span class="font-label-md text-on-surface">Ahmad F.</span> • <span>14/05/2025 MYT</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-status-approved text-on-primary font-label-lg text-label-lg hover:opacity-90 transition-all active:scale-95 shadow-sm" data-icon="check_circle" onclick="handleDecision(this, 'Approved', 'KUH Student ID &amp; Blue Lanyard')" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Approve</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-status-rejected text-on-error font-label-lg text-label-lg hover:opacity-90 transition-all active:scale-95 shadow-sm" data-icon="cancel" onclick="handleDecision(this, 'Rejected', 'KUH Student ID &amp; Blue Lanyard')" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span>Reject</span>
+</button>
+</div>
+</div>
+<!-- Side-by-Side Answer Comparison -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<div class="p-4 rounded-xl bg-surface-container-low/80 border border-outline-variant/50">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1.5">Claimant Answer</p>
+<p class="font-body-md text-body-md text-on-surface">
+                "Student ID #KUH20230418, Faculty of Computing. There is a silver locker key clipped to the lanyard ring."
+              </p>
+</div>
+<div class="p-4 rounded-xl bg-secondary-container/40 border border-secondary/25">
+<div class="flex items-center gap-1.5 mb-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="verified_user">verified_user</span>
+<p class="font-label-sm text-label-sm text-on-secondary-container uppercase tracking-wider">Private Verification Answer</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+                "ID #KUH20230418 (Computing); small silver locker key attached on metal clasp."
+              </p>
+</div>
+</div>
+</article>
+</section>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-lg font-label-md text-label-md" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed" data-icon="info">info</span>
+<span id="toast-message">Action completed</span>
+</div>
+<script>
+    // Filter tab switching
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        tab.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Approve / Reject feedback
+    function handleDecision(btn, decision, itemName) {
+      const card = btn.closest('.claim-card');
+      const badge = card.querySelector('.rounded-full');
+      if (decision === 'Approved') {
+        badge.textContent = 'Approved';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-status-approved/15 border border-status-approved/30 text-status-approved font-label-sm text-label-sm';
+      } else {
+        badge.textContent = 'Rejected';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-status-rejected/15 border border-status-rejected/30 text-status-rejected font-label-sm text-label-sm';
+      }
+      showToast(`${itemName} marked as ${decision}.`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,403 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "KUH campus user profile with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "User email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "security", "admin"],
+          "description": "CampusFind role"
+        },
+        "faculty": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Faculty or department"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional avatar URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "LostFoundItem": {
+      "title": "LostFoundItem",
+      "description": "Public campus lost or found item record (non-PII fields).",
+      "type": "object",
+      "properties": {
+        "itemCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "description": "Display reference ID such as #KUH-2026-0842"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Lost", "Found"],
+          "description": "Whether the item was lost or found"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "In Custody", "Returned", "Closed", "Expired"],
+          "description": "Lifecycle status of the item"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Item title"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Item category"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Campus zone or building"
+        },
+        "locationDetail": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Specific room or landmark"
+        },
+        "dateTimeLabel": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 60,
+          "description": "MYT date and time string"
+        },
+        "colour": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Primary colour"
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Brand name"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Public description"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "Item image URL or compressed preview (empty when isSensitive is true)"
+        },
+        "isSensitive": {
+          "type": "boolean",
+          "description": "PDPA 2010 sensitive item flag"
+        },
+        "reporterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the reporter"
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Short display name of reporter"
+        },
+        "verificationQuestion": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240,
+          "description": "Public prompt shown to claimants"
+        },
+        "shelfCode": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Pondok Pengawal custody shelf code"
+        },
+        "custodyOfficer": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Receiving officer name"
+        },
+        "isSeed": {
+          "type": "boolean",
+          "description": "Marks synthetic demo records"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": [
+        "itemCode",
+        "type",
+        "status",
+        "title",
+        "category",
+        "location",
+        "dateTimeLabel",
+        "isSensitive",
+        "reporterUid",
+        "reporterName",
+        "verificationQuestion",
+        "isSeed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ItemPrivateVerification": {
+      "title": "ItemPrivateVerification",
+      "description": "Private ownership verification answer and security custody notes isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "reporterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Reporter UID matching parent item"
+        },
+        "privateAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Secret verification answer visible only to Security/Admin and reporter"
+        },
+        "custodyNotes": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Internal security counter custody notes"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": ["reporterUid", "privateAnswer", "createdAt", "updatedAt"]
+    },
+    "ItemClaim": {
+      "title": "ItemClaim",
+      "description": "Ownership claim submitted by a student or staff member for verification by Pondok Pengawal.",
+      "type": "object",
+      "properties": {
+        "claimCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "description": "Claim reference code such as #CL-1084"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced item document ID"
+        },
+        "itemTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Snapshot title of claimed item"
+        },
+        "itemPhotoUrl": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "Item thumbnail URL"
+        },
+        "itemLocation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Item custody or found location"
+        },
+        "claimantUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the claimant"
+        },
+        "claimantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the claimant"
+        },
+        "claimantAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Claimant answer to the verification question"
+        },
+        "ownershipDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Detailed proof of ownership"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Approved", "Rejected", "Collected"],
+          "description": "Claim review status"
+        },
+        "reviewedBy": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Security officer who reviewed the claim"
+        },
+        "reviewNotes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional review notes"
+        },
+        "isSeed": {
+          "type": "boolean",
+          "description": "Marks synthetic demo records"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": [
+        "claimCode",
+        "itemId",
+        "itemTitle",
+        "itemLocation",
+        "claimantUid",
+        "claimantName",
+        "claimantAnswer",
+        "ownershipDescription",
+        "status",
+        "isSeed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Security and administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Action identifier e.g. claim.approve"
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Actor UID"
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Actor display name"
+        },
+        "targetSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240,
+          "description": "Summary of affected record"
+        },
+        "timestampLabel": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 60,
+          "description": "Formatted MYT timestamp"
+        },
+        "isSeed": {
+          "type": "boolean",
+          "description": "Marks synthetic demo records"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        }
+      },
+      "required": ["action", "actorUid", "actorName", "targetSummary", "timestampLabel", "isSeed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "CampusFind user profiles and RBAC role assignments"
+    },
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/LostFoundItem" },
+      "description": "Public campus lost and found items"
+    },
+    "/items/{itemId}/private/verification": {
+      "schema": { "$ref": "#/entities/ItemPrivateVerification" },
+      "description": "Private verification answers and custody notes restricted to Security/Admin and reporter"
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/ItemClaim" },
+      "description": "Ownership claims submitted against found items"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Security and administrative audit logs"
+    }
+  }
+}

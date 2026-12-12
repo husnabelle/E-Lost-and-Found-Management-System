@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusFind — Kolej Universiti Harapan (KUH) Smart Campus Lost &amp; Found</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#dad7ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f8f9ff",
+            "on-error": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "primary": "#3525cd",
+            "on-primary-fixed": "#0f0069",
+            "status-expired": "#DC2626",
+            "primary-container": "#4f46e5",
+            "tertiary": "#7e3000",
+            "outline": "#777587",
+            "secondary-fixed": "#89f5e7",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#c3c0ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "secondary": "#006a61",
+            "status-approved": "#16A34A",
+            "status-open": "#2563EB",
+            "surface-container-high": "#dce9ff",
+            "on-secondary-fixed": "#00201d",
+            "surface-tint": "#4d44e3",
+            "on-tertiary-container": "#ffd2be",
+            "surface-container": "#e6eeff",
+            "status-returned": "#16A34A",
+            "surface-bright": "#f8f9ff",
+            "tertiary-container": "#a44100",
+            "surface": "#f8f9ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-background": "#0d1c2e",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-variant": "#d5e3fc",
+            "inverse-surface": "#233144",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-surface": "#0d1c2e",
+            "on-surface-variant": "#464555",
+            "secondary-container": "#86f2e4",
+            "tertiary-fixed": "#ffdbcc",
+            "primary-fixed": "#e2dfff",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "status-closed": "#64748B",
+            "status-pending": "#D97706",
+            "surface-dim": "#ccdbf3",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-secondary-container": "#006f66",
+            "status-in-custody": "#D97706",
+            "on-tertiary-fixed": "#351000",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005049",
+            "surface-container-highest": "#d5e3fc",
+            "status-rejected": "#DC2626",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 32px rgba(79, 70, 229, 0.08);
+    }
+    .glass-header {
+      background: rgba(248, 249, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-surface font-body-md text-body-md antialiased relative overflow-x-hidden flex flex-col justify-between">
+<!-- Soft Ambient Indigo & Teal Gradient Background -->
+<div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+<div class="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-primary-fixed/60 blur-3xl opacity-70"></div>
+<div class="absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-secondary-fixed/50 blur-3xl opacity-70"></div>
+<div class="absolute -bottom-32 left-1/3 w-[480px] h-[480px] rounded-full bg-surface-container-high/60 blur-3xl opacity-60"></div>
+</div>
+<!-- Top Header -->
+<header class="sticky top-0 z-30 glass-header shadow-sm">
+<div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[22px]">travel_explore</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight leading-none">CampusFind</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">KUH Malaysia</span>
+</div>
+</div>
+<!-- EN | BM Language Toggle -->
+<div aria-label="Language Toggle" class="flex items-center p-1 rounded-full bg-surface-container-lowest/80 border border-outline-variant/50 shadow-sm" role="group">
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-all duration-200" id="lang-en" onclick="setLanguage('en')" type="button">
+          EN
+        </button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200" id="lang-bm" onclick="setLanguage('bm')" type="button">
+          BM
+        </button>
+</div>
+</div>
+</header>
+<!-- Main Hero Section (Wide 2-Column Layout) -->
+<main class="flex-1 flex items-center py-12 lg:py-16">
+<div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column: Badge, Headline, Subtitle, Sign-In CTAs -->
+<div class="lg:col-span-7 flex flex-col items-start">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-fixed/80 border border-primary-fixed-dim/50 text-primary mb-6">
+<span class="material-symbols-outlined text-[16px]">school</span>
+<span class="font-label-md text-label-md">Kolej Universiti Harapan</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-4" id="hero-title">
+          Lost &amp; Found, Simplified.
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8" id="hero-subtitle">
+          Every lost item on campus has one trusted place to be reported, found, verified and returned.
+        </p>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+<button class="inline-flex items-center justify-center gap-3 px-6 py-3 min-h-[44px] rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-sm transition-all duration-200 active:scale-95" onclick="handleGoogleSignIn()" type="button">
+<span class="material-symbols-outlined text-[20px]">login</span>
+<span id="btn-google">Sign in with Google</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[44px] rounded-xl glass-card hover:bg-surface-container-lowest text-primary font-label-lg text-label-lg transition-all duration-200 active:scale-95" onclick="toggleDemoModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span id="btn-demo">Demo Mode: Email Sign-In</span>
+</button>
+</div>
+<!-- Subtle Trust Indicator -->
+<div class="mt-8 flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span class="font-body-sm text-body-sm">KUH Security Verified</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">bolt</span>
+<span class="font-body-sm text-body-sm">Instant Campus Alerts</span>
+</div>
+</div>
+</div>
+<!-- Right Column: 3-Step Glassmorphic 'How CampusFind Works' Card -->
+<div class="lg:col-span-5">
+<div class="glass-card rounded-xl p-6 sm:p-8">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="how-title">
+              How CampusFind Works
+            </h2>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/70 text-on-secondary-container font-label-sm text-label-sm">
+              3 Simple Steps
+            </span>
+</div>
+<div class="flex flex-col gap-5">
+<!-- Step 1 -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-lowest/70 border border-surface-container-lowest/80 transition-all duration-200 hover:bg-surface-container-lowest">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">photo_camera</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-primary">STEP 01</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-0.5" id="step1-title">
+                  1. Report: Snap &amp; post
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1" id="step1-desc">
+                  Take a quick photo, tag the campus location, and publish in seconds.
+                </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-lowest/70 border border-surface-container-lowest/80 transition-all duration-200 hover:bg-surface-container-lowest">
+<div class="w-11 h-11 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary">STEP 02</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-0.5" id="step2-title">
+                  2. Verify: Pondok Pengawal
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1" id="step2-desc">
+                  Items are logged into secure custody and ownership is verified by KUH Security.
+                </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-lowest/70 border border-surface-container-lowest/80 transition-all duration-200 hover:bg-surface-container-lowest">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">handshake</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-primary">STEP 03</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-0.5" id="step3-title">
+                  3. Collect: Safe return
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1" id="step3-desc">
+                  Present your Student/Staff ID at Pondok Pengawal for a smooth, documented handover.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Full-Width Frosted-Glass PDPA 2010 Privacy Notice Banner -->
+<footer class="w-full px-6 pb-6 pt-2">
+<div class="max-w-7xl mx-auto glass-card rounded-xl px-6 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-start sm:items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/80 text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">shield_lock</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface" id="pdpa-title">
+            PDPA 2010 Privacy Notice
+          </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="pdpa-desc">
+            Only essential information is collected to process lost-and-found reports. Sensitive IDs (MyKad, Student/Staff ID) are kept strictly private and never displayed publicly.
+          </p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">
+        © 2025 Kolej Universiti Harapan
+      </span>
+</div>
+</footer>
+<!-- Demo Mode Email Sign-In Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/30 backdrop-blur-sm px-4" id="demo-modal">
+<div class="glass-card rounded-xl max-w-md w-full p-6 bg-surface-container-lowest/95">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Demo Mode: Email Sign-In</h3>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant" onclick="toggleDemoModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+        Enter your KUH campus email to preview the CampusFind experience.
+      </p>
+<form class="flex flex-col gap-4" onsubmit="handleDemoSubmit(event)">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="demo-email">Campus Email</label>
+<input class="w-full min-h-[44px] px-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="demo-email" placeholder="student@kuh.edu.my" required="" type="email"/>
+</div>
+<button class="w-full min-h-[44px] rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg transition-all duration-200" type="submit">
+          Continue to CampusFind
+        </button>
+</form>
+</div>
+</div>
+<script>
+    const translations = {
+      en: {
+        heroTitle: "Lost & Found, Simplified.",
+        heroSubtitle: "Every lost item on campus has one trusted place to be reported, found, verified and returned.",
+        btnGoogle: "Sign in with Google",
+        btnDemo: "Demo Mode: Email Sign-In",
+        howTitle: "How CampusFind Works",
+        step1Title: "1. Report: Snap & post",
+        step1Desc: "Take a quick photo, tag the campus location, and publish in seconds.",
+        step2Title: "2. Verify: Pondok Pengawal",
+        step2Desc: "Items are logged into secure custody and ownership is verified by KUH Security.",
+        step3Title: "3. Collect: Safe return",
+        step3Desc: "Present your Student/Staff ID at Pondok Pengawal for a smooth, documented handover.",
+        pdpaTitle: "PDPA 2010 Privacy Notice",
+        pdpaDesc: "Only essential information is collected to process lost-and-found reports. Sensitive IDs (MyKad, Student/Staff ID) are kept strictly private and never displayed publicly."
+      },
+      bm: {
+        heroTitle: "Hilang & Jumpa, Dipermudahkan.",
+        heroSubtitle: "Setiap barangan hilang di kampus mempunyai satu platform dipercayai untuk dilaporkan, ditemui, disahkan dan dipulangkan.",
+        btnGoogle: "Log masuk dengan Google",
+        btnDemo: "Mod Demo: Log Masuk E-mel",
+        howTitle: "Cara CampusFind Berfungsi",
+        step1Title: "1. Lapor: Tangkap & muat naik",
+        step1Desc: "Ambil gambar ringkas, tandakan lokasi kampus, dan siarkan dalam beberapa saat.",
+        step2Title: "2. Sahkan: Pondok Pengawal",
+        step2Desc: "Barangan direkodkan dalam simpanan selamat dan pemilikan disahkan oleh Keselamatan KUH.",
+        step3Title: "3. Tuntut: Pulangan selamat",
+        step3Desc: "Tunjukkan ID Pelajar/Staf anda di Pondok Pengawal untuk serahan yang teratur.",
+        pdpaTitle: "Notis Privasi PDPA 2010",
+        pdpaDesc: "Hanya maklumat penting dikumpul untuk memproses laporan hilang dan jumpa. ID sensitif (MyKad, ID Pelajar/Staf) dirahsiakan dan tidak dipaparkan secara umum."
+      }
+    };
+
+    function setLanguage(lang) {
+      const t = translations[lang];
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+      document.getElementById('btn-google').textContent = t.btnGoogle;
+      document.getElementById('btn-demo').textContent = t.btnDemo;
+      document.getElementById('how-title').textContent = t.howTitle;
+      document.getElementById('step1-title').textContent = t.step1Title;
+      document.getElementById('step1-desc').textContent = t.step1Desc;
+      document.getElementById('step2-title').textContent = t.step2Title;
+      document.getElementById('step2-desc').textContent = t.step2Desc;
+      document.getElementById('step3-title').textContent = t.step3Title;
+      document.getElementById('step3-desc').textContent = t.step3Desc;
+      document.getElementById('pdpa-title').textContent = t.pdpaTitle;
+      document.getElementById('pdpa-desc').textContent = t.pdpaDesc;
+
+      const enBtn = document.getElementById('lang-en');
+      const bmBtn = document.getElementById('lang-bm');
+      if (lang === 'en') {
+        enBtn.className = "px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-all duration-200";
+        bmBtn.className = "px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200";
+      } else {
+        bmBtn.className = "px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-all duration-200";
+        enBtn.className = "px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200";
+      }
+    }
+
+    function toggleDemoModal() {
+      const modal = document.getElementById('demo-modal');
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+
+    function handleGoogleSignIn() {
+      alert('Redirecting to KUH Google Workspace Sign-In...');
+    }
+
+    function handleDemoSubmit(e) {
+      e.preventDefault();
+      toggleDemoModal();
+      alert('Signed in to Demo Mode!');
+    }
+  </script>
+</body></html>
